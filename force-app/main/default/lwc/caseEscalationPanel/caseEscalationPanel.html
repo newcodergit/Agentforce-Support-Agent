@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="AI Escalation & Order Panel" icon-name="standard:bot">
+        <div class="slds-p-around_medium">
+            <template if:true={caseRecord}>
+                <div class="slds-m-bottom_small">
+                    <p class="slds-text-title_caps slds-text-color_weak">AI Escalation Summary</p>
+                    <p class="slds-m-top_xx-small">{caseRecord.Description}</p>
+                </div>
+
+                <template if:true={hasOrder}>
+                    <div class="slds-box slds-theme_shade slds-m-vertical_small">
+                        <p><strong>Order Number:</strong> {orderName}</p>
+                        <p><strong>Order Status:</strong> {orderStatus}</p>
+                        <p><strong>Order Amount:</strong> INR {orderAmount}</p>
+                        <p><strong>Delivery Date:</strong> {deliveryDate}</p>
+                    </div>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            variant="brand"
+                            label="Approve Manual Refund & Close Case"
+                            onclick={handleApproveRefund}
+                            disabled={isRefundDisabled}>
+                        </lightning-button>
+                    </div>
+                </template>
+
+                <template if:false={hasOrder}>
+                    <p class="slds-text-color_weak">No Customer Order linked to this Case.</p>
+                </template>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">Error loading details: {error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
